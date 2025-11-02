@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casino Team | Applications of Calculus in Engineering</title>
+<link rel="icon" href="ulaw.png" type="image/png" style="round">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@600&family=Nunito:wght@400;600&display=swap');
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top left, #0d1b2a, #1b263b, #000814);
+  color: #e0e0e0;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top:0; left:0; width:100%; height:100%;
+  background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  z-index: 0;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  padding: 15px 0;
+  background: rgba(0, 8, 20, 0.8);
+  backdrop-filter: blur(10px);
+}
+nav a {
+  color: #00d9ff;
+  text-decoration: none;
+  margin: 0 25px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+nav a:hover, nav a.active {
+  color: #ffcc33;
+  border-bottom: 2px solid #ffcc33;
+}
+
+header {
+  text-align: center;
+  padding: 90px 20px 70px;
+  color: white;
+  position: relative;
+  background: linear-gradient(135deg, #001233, #003566, #001d3d);
+  overflow: hidden;
+}
+header::after {
+  content: "";
+  position: absolute;
+  bottom: -60px;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  background: radial-gradient(circle at top, #00d9ff33, transparent);
+  animation: glow 4s infinite alternate;
+}
+@keyframes glow {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+header h1 {
+  font-family: 'Merriweather', serif;
+  font-size: 3rem;
+  margin-bottom: 20px;
+  color: #00d9ff;
+  text-shadow: 0 0 10px #00d9ff;
+}
+header p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+main { position: relative; z-index: 1; }
+section {
+  max-width: 1000px;
+  margin: 60px auto;
+  padding: 40px 30px;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.05);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  border: 1px solid rgba(255,255,255,0.08);
+  animation: fadeUp 1s ease forwards;
+  transform: translateY(20px);
+  opacity: 0;
+}
+@keyframes fadeUp {
+  to { transform: translateY(0); opacity: 1; }
+}
+h2 {
+  color: #00d9ff;
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+  text-shadow: 0 0 8px #00d9ff;
+}
+p {
+  line-height: 1.7;
+  font-size: 1.05rem;
+  margin-bottom: 15px;
+}
+
+.highlight {
+  background: rgba(0, 217, 255, 0.1);
+  border-left: 4px solid #00d9ff;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-style: italic;
+  margin-top: 10px;
+}
+
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 25px;
+}
+.app-card {
+  background: linear-gradient(135deg, rgba(0,217,255,0.1), rgba(255,255,255,0.05));
+  color: white;
+  border: 1px solid rgba(0,217,255,0.3);
+  border-radius: 15px;
+  padding: 25px 20px;
+  box-shadow: 0 0 20px rgba(0,217,255,0.15);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.app-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 25px rgba(0,217,255,0.4);
+}
+.app-card h3 {
+  font-size: 1.3rem;
+  color: #ffcc33;
+  margin-bottom: 10px;
+}
+.app-card p {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+.conclusion {
+  text-align: center;
+  font-size: 1.1rem;
+  margin-top: 40px;
+  background: rgba(0,217,255,0.05);
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,217,255,0.3);
+}
+
+.sources {
+  margin-top: 50px;
+  padding: 30px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 15px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.sources h2 { color: #ffcc33; text-shadow: 0 0 8px #ffcc33; }
+.sources ul { list-style-type: decimal; padding-left: 25px; }
+.sources li { margin-bottom: 10px; line-height: 1.6; }
+.sources a { color: #00d9ff; text-decoration: none; }
+.sources a:hover { text-decoration: underline; }
+
+
+footer {
+  text-align: center;
+  padding: 20px 0;
+  background: #000814;
+  color: #999;
+  font-size: 0.9rem;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="home.html">Home</a>
+  <a href="members.html">Members</a>
+</nav>
+
+<header>
+  <h1>Application of Calculus in Engineering</h1>
+  <p>Calculus is used to understand rates of change, solve optimization problems, or analyze the behavior of systems over time.</p>
+</header>
+
+<main>
+
+  <section id="mechanical">
+    <h2>1. Aerospace Engineering</h2>
+    <h3>Guidance and Control Systems</h3><br>
+    <p>Differential equations and control theory are the foundation of autopilot systems, which are extremely important to ensure accurate positioning, stability and adaptability. These mathematical tools ensure that the aircraft remains on course and maintains the correct orientation, which is vital for safe and efficient operation.</p>
+    <p>In NASA's technical report (Technical Note D-6869), the aircraft's equations of motion are modeled as linear differential equations and then expressed in the Laplace domain to facilitate stability analysis and automatic control system design.</p>
+    <img src="eg1.png"><br>
+    <p>This is a typical application of calculus in aerospace guidance and control systems, as it involves the use of differentiation, integration, and Laplace transforms to ensure the stability and automation of aircraft systems.</p><br><br>
+    <h3>Trajectory Optimization</h3><br>
+    <p>Techniques such as the Calculus of Variations are used to find the most fuel-efficient and time-optimal trajectories in space, while also considering gravity and orbital dynamics.</p>
+    <div class="highlight">In NASA’s technical report “The Calculus of Variations and Modern Applications” (NASA Technical Note D-4460, 1968), the trajectory optimization problem is formulated as finding a trajectory function y(x)y(x)y(x) that extremizes a given integral functional:</div><br>
+    <img src="eg2.png" width="500"><br>
+    <p>This method leads to the Euler–Lagrange equation, a fundamental tool in calculus used to determine the necessary conditions for an optimal trajectory. Building on this foundation, NASA developed applications in optimal control and guidance problems, such as the Bolza, Mayer, and Lagrange problems, with the objective of optimizing the flight paths of spacecraft or missile trajectories in space.</p>
+    <p>Variational calculus  not only provides the theoretical basis for the design of automatic orbital control systems, but is also the foundation for modern numerical optimization techniques and optimal control in today’s aerospace.</p>
+    <div class="sources" id="sources">
+    <h4>Sources</h4><br>
+    <ul>
+      <li>IDANCE, FLIGHT MECHANICS AND TRAJECTORY OPTIMIZATION, Volume IV - The Calculus of Variations and Modern Applications, M. Mangad and M. D. Schwartz – <a href="https://ntrs.nasa.gov/api/citations/19680005724/downloads/19680005724.pdf" target="_blank">Engineering</a></li>
+      <li>Real Life Application of Math in Aerospace Engineering – <a href="https://www.geeksforgeeks.org/maths/real-life-application-of-math-in-aerospace-engineering/" target="_blank">Engineering</a></li>
+    </ul>
+  </div>
+
+  </section>
+
+  <section id="civil">
+    <h2>2. Mechanical Engineering</h2>
+    <h3>Unconstrained Optimum</h3><br>
+    <p>In mechanical engineering, calculus is used to improve designs so that machinery operates more efficiently and consumes less energy.</p>
+    <p>Differential Calculus: It helps engineers understand how small changes in a design affect the system's performance. By identifying the extrema of an objective function, points where the gradient equals zero, engineers can determine the optimal design.</p>
+    <img src="eg3.png">
+    <p>This shows that a first derivative equal to zero is a necessary condition to identify extrema, while the Hessian matrix provides information about the curvature of the objective function, helping distinguish between minima (optimal design) and maxima.</p>
+    <p>Applying these conditions helps engineers optimize designs, evaluate the sensitivity of parameters and improve system performance without the need for repeated physical testing.</p>
+    <p>Variational calculus  not only provides the theoretical basis for the design of automatic orbital control systems, but is also the foundation for modern numerical optimization techniques and optimal control in today’s aerospace.</p>
+    <div class="sources" id="sources">
+    <h4>Sources</h4>
+    <p>CHAPTER 3, UNCONSTRAINED OPTIMIZATION – <a href="https://apmonitor.com/me575/uploads/Main/chap3_unconstrained.pdf" target="_blank">Engineering</a></p></div><br><br>
+    <h3>Dynamics and Differential Calculus</h3><br>
+    <p>In mechanical engineering, to calculate how a force will move an object, differential analysis is used. Helps engineers closely examine how changing forces affect an object's velocity and how quickly it increases or decreases.</p></div>
+    <p>According to documents from Utah State University, understanding derivatives is a necessary condition for analyzing different types of motion in mechanical engineering.</p>
+    <img src="eg4.png">
+    <p>Mechanical engineers often work with moving objects and need to analyze, predict, and control their velocity and acceleration. Understanding derivatives helps engineers analyze and design dynamic systems, predict motion, and optimize mechanical performance, thereby designing mechanical systems that are efficient, precise, and safe.</p>
+    <div class="sources" id="sources">
+      <h4>Sources</h4>
+    <ul>
+      <li>Derivatives – <a href="https://engineering.usu.edu/students/engineering-math-resource-center/topics/calculus/derivatives">Engineering</a></li>
+      <li>The Importance of Calculus in Mechanical Engineering, Mechanical Engineering – <a href="https://www.discoverengineering.org/the-importance-of-calculus-in-mechanical-engineering/" target="_blank">Engineering</a></li>
+    </ul></div>
+  </section>
+
+  <section id="electrical">
+    <h2>3. Acoustic Engineering</h2>
+    <p>According to the Encyclopedia of Physical Science and Technology, calculus is applied in acoustic engineering to analyze how sound waves propagate. In it, the sound wave equation is expressed as a differential equation and helps describe the propagation of sound waves in space and time.</p>
+    <img src="eg5.png"><br>
+    <p>This mathematical framework supports various practical applications in acoustic engineering:</p>
+    <div class="card-container">
+      <div class="app-card">
+        <h3>Acoustic space design:</h3>
+        <p>Based on the equation, engineers calculate reflection, refraction, and sound absorption in studios, theaters, and recording rooms… to optimize sound quality.</p>
+      </div>
+      <div class="app-card">
+        <h3>Audio processing and noise filtering:</h3>
+        <p> Combined with Fourier analysis, sound waves can be separated into separate frequencies, helping to filter noise and improve the signal.</p>
+      </div>
+      <div class="app-card">
+        <h3>Simulation and optimization of audio equipment:</h3>
+        <p>From speakers to microphones, the wave equation helps predict and adjust sound propagation, avoiding areas of weak sound or phase interference.</p>
+      </div>
+    </div>
+    <div class="sources" id="sources">
+    <h4>Sources</h4>
+    <p>Acoustic Wave Equation, ScienceDirect – <a href="https://www.sciencedirect.com/topics/engineering/acoustic-wave-equation" target="_blank">Engineering</a></p></div>
+  </section>
+
+ <div class="conclusion">
+    <strong>Conclusion:</strong><br>
+    With just three fields: aerospace, mechanical engineering, and audio, we can clearly see the important role of calculus in engineering. Thanks to tools such as derivatives, integration, and differential equations, engineers can analyze motion, optimize design and control precision systems, from guiding missiles, optimizing machine design, to improving sound quality. This shows that calculus is an indispensable foundation in modern engineering research and application.
+  </div>
+</main>
+<footer> &copy; Casino Team | Advanced Mathematics QTL50A | Ms. Tran Thi Bao Tram</footer>
+
+
+</body>
+</html>

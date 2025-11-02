@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casino Team | Applications of Taylor Formula and Series</title>
+<link rel="icon" href="ulaw.png" type="image/png" style="round">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@600&family=Nunito:wght@400;600&display=swap');
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #eef2ff, #fdfbfb);
+  color: #333;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* ===== Decorative Background ===== */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: radial-gradient(circle at 20% 20%, rgba(173,216,230,0.2), transparent 60%),
+              radial-gradient(circle at 80% 80%, rgba(180,155,255,0.15), transparent 60%);
+  z-index: 0;
+}
+
+/* ===== Navbar ===== */
+nav {
+  position: sticky;
+  top: 0;
+  background: rgba(70, 0, 150, 0.85);
+  color: white;
+  display: flex;
+  justify-content: center;
+  padding: 15px 0;
+  z-index: 10;
+  backdrop-filter: blur(8px);
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 20px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+nav a:hover, nav a.active {
+  color: #ffcc33;
+  border-bottom: 2px solid #ffcc33;
+}
+
+/* ===== Header ===== */
+header {
+  text-align: center;
+  padding: 80px 20px 60px;
+  background: linear-gradient(135deg, #6b73ff, #000dff);
+  color: white;
+  border-bottom: 5px solid #ffcc33;
+  position: relative;
+  overflow: hidden;
+}
+header h1 {
+  font-family: 'Merriweather', serif;
+  font-size: 3rem;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #fff, #ffcc33);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+header p {
+  font-size: 1.2rem;
+  max-width: 700px;
+  margin: 0 auto;
+  opacity: 0.9;
+}
+
+/* ===== Floating Math Symbols ===== */
+.equation {
+  position: absolute;
+  font-size: 2rem;
+  color: rgba(255,255,255,0.15);
+  animation: float 10s infinite alternate ease-in-out;
+}
+.equation.one { top: 30%; left: 10%; }
+.equation.two { top: 60%; right: 15%; }
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-20px); }
+}
+
+/* ===== Sections ===== */
+main { position: relative; z-index: 1; max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+section {
+  background: white;
+  margin-bottom: 50px;
+  padding: 40px 30px;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  animation: fadeUp 1s ease forwards;
+  transform: translateY(20px);
+  opacity: 0;
+}
+@keyframes fadeUp { to { transform: translateY(0); opacity: 1; } }
+section:nth-child(even) {
+  background: linear-gradient(120deg, #f5f7ff, #ffffff);
+}
+h2 {
+  font-size: 1.8rem;
+  color: #000dff;
+  margin-bottom: 15px;
+  border-left: 5px solid #6b73ff;
+  padding-left: 12px;
+}
+p {
+  line-height: 1.7;
+  font-size: 1.05rem;
+  margin-bottom: 15px;
+}
+.math {
+  background: #f1f4ff;
+  border-left: 4px solid #6b73ff;
+  padding: 10px 15px;
+  border-radius: 6px;
+  font-family: "Courier New", monospace;
+  color: #222;
+  margin-bottom: 15px;
+}
+
+/* ===== Applications Grid ===== */
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 25px;
+}
+.app-card {
+  background: linear-gradient(135deg, #6b73ff, #000dff);
+  color: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.app-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+.app-card h3 {
+  font-size: 1.3rem;
+  color: #ffcc33;
+  margin-bottom: 10px;
+}
+.app-card p {
+  font-size: 1rem;
+  opacity: 0.95;
+}
+
+/* ===== Highlight / Conclusion ===== */
+.highlight {
+  background: linear-gradient(120deg, #ffefb0, #fff7d1);
+  border-left: 4px solid #ffcc33;
+  padding: 15px;
+  border-radius: 8px;
+  font-style: italic;
+  margin-top: 20px;
+}
+
+.conclusion {
+  text-align: center;
+  font-size: 1.15rem;
+  margin-top: 40px;
+  background: #f3f6ff;
+  padding: 25px;
+  border-left: 5px solid #000dff;
+  border-radius: 10px;
+}
+
+/* ===== Sources ===== */
+.sources {
+  margin-top: 50px;
+  background: #f0f5ff;
+  border-left: 5px solid #6b73ff;
+  padding: 25px 30px;
+  border-radius: 10px;
+}
+.sources h2 { color: #000dff; border: none; padding-left: 0; margin-bottom: 20px; }
+.sources ul { list-style-type: decimal; padding-left: 25px; }
+.sources li { margin-bottom: 10px; line-height: 1.6; }
+.sources a { color: #6b73ff; text-decoration: none; }
+.sources a:hover { text-decoration: underline; }
+
+/* ===== Footer ===== */
+footer {
+  text-align: center;
+  background: #000dff;
+  color: white;
+  padding: 20px 0;
+  margin-top: 40px;
+  font-size: 0.95rem;
+}
+
+/* ===== CTA Button ===== */
+.cta-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #000dff;
+  color: white;
+  padding: 14px 22px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 0 20px rgba(0,13,255,0.4);
+  transition: transform 0.3s;
+}
+.cta-btn:hover { transform: scale(1.1); }
+
+</style>
+</head>
+<body>
+<nav>
+  <a href="home.html">Home</a>
+  <a href="members.html">Members</a>
+</nav>
+
+<header>
+  <h1>Applications of Taylor Formula and Series</h1>
+  <div class="equation one">e<sup>x</sup> = 1 + x + x²/2! + ...</div>
+  <div class="equation two">sin(x) ≈ x - x³/3! + x⁵/5! - ...</div>
+</header>
+
+<!-- ===== Main Content ===== -->
+<main>
+  <section id="introduction">
+    <h2>1. Concept</h2>
+    <p>The Taylor formula allows a function to be represented as an infinite series of its derivatives at a certain point.</p>
+    <div class="highlight">General formula:</div><br>
+    <img src="tfs1.png">
+  </section>
+
+  <section id="physics">
+    <h2>2. Applications</h2>
+    <div class="card-container">
+      <div class="app-card">
+        <h3>Approximation of complex functions</h3>
+        <p>By polynomials allows us to estimate function values without exact expressions.</p>
+      </div>
+      <div class="app-card">
+        <h3>Proving and solving theorems</h3>
+        <p>In pure mathematics, such as convergence tests and smoothness verification</p>
+      </div>
+      <div class="app-card">
+        <h3>Connecting algebra and calculus</h3>
+        <p>Algebraic expressions can represent continuous functions, forming the basis for Fourier series, power series, and complex analysis</p>
+      </div>
+    </div><br><br>
+    <img src="tfs2.png" width="900">
+  </section>
+
+  <section id="computer">
+    <h2>3. Significance</h2>
+    <div class="card-container">
+      <div class="app-card">
+        <p>Defines precisely the concepts of convergence and approximation error</p>
+      </div>
+      <div class="app-card">
+        <p>Forms the foundation for numerical analysis, differential equations, and functional analysis.</p>
+      </div>
+      <div class="app-card">
+        <p>Acts as a bridge between pure and applied mathematics.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>&copy; Casino Team | Advanced Mathematics QTL50A | Ms. Tran Thi Bao Tram</footer>
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casino Team | Applications of Calculus in Geometry and Algebra</title>
+<link rel="icon" href="ulaw.png" type="image/png" style="round">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@600&family=Nunito:wght@400;600&display=swap');
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #fff7f0, #f0f8ff);
+  color: #333;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* ===== Animated Background Shapes ===== */
+.shape {
+  position: fixed;
+  border-radius: 50%;
+  opacity: 0.15;
+  animation: float 15s infinite ease-in-out alternate;
+  z-index: 0;
+}
+.shape.circle1 {
+  width: 220px; height: 220px;
+  background: radial-gradient(circle, #ffb6c1, transparent 70%);
+  top: 10%; left: 5%;
+  animation-delay: 0s;
+}
+.shape.circle2 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, #add8e6, transparent 70%);
+  bottom: 10%; right: 10%;
+  animation-delay: 4s;
+}
+.shape.triangle {
+  position: fixed;
+  width: 0; height: 0;
+  border-left: 120px solid transparent;
+  border-right: 120px solid transparent;
+  border-bottom: 210px solid rgba(255, 215, 0, 0.1);
+  top: 40%; left: 70%;
+  transform: rotate(20deg);
+  animation-delay: 2s;
+}
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-30px); }
+}
+
+/* ===== Navbar ===== */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  padding: 15px 0;
+  border-bottom: 2px solid #ccc;
+}
+nav a {
+  color: #003366;
+  text-decoration: none;
+  margin: 0 25px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+nav a:hover, nav a.active {
+  color: #ff7f50;
+  border-bottom: 2px solid #ff7f50;
+}
+
+/* ===== Header ===== */
+header {
+  text-align: center;
+  padding: 100px 20px 80px;
+  background: linear-gradient(120deg, #003366, #3366cc);
+  color: white;
+  border-bottom: 5px solid #ff7f50;
+  position: relative;
+  overflow: hidden;
+}
+header h1 {
+  font-family: 'Merriweather', serif;
+  font-size: 2.8rem;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+}
+header p {
+  font-size: 1.1rem;
+  max-width: 700px;
+  margin: 0 auto;
+  opacity: 0.9;
+}
+
+/* ===== Geometric Overlay ===== */
+header::after {
+  content: "";
+  position: absolute;
+  top: -50px;
+  right: -80px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(255,255,255,0.2), transparent 70%);
+  border-radius: 50%;
+}
+
+/* ===== Sections ===== */
+main { position: relative; z-index: 1; max-width: 1000px; margin: 50px auto; padding: 0 20px; }
+section {
+  background: white;
+  margin-bottom: 60px;
+  padding: 40px 30px;
+  border-radius: 15px;
+  box-shadow: 0 6px 25px rgba(0,0,0,0.08);
+  transition: transform 0.3s;
+  animation: fadeUp 1s ease forwards;
+  transform: translateY(20px);
+  opacity: 0;
+}
+section:hover { transform: translateY(-5px); }
+@keyframes fadeUp { to { transform: translateY(0); opacity: 1; } }
+h2 {
+  font-size: 1.8rem;
+  color: #003366;
+  border-left: 6px solid #ff7f50;
+  padding-left: 12px;
+  margin-bottom: 15px;
+}
+p {
+  line-height: 1.7;
+  font-size: 1.05rem;
+  margin-bottom: 15px;
+}
+
+/* ===== Math / Formula Box ===== */
+.math {
+  background: #f7f9ff;
+  border-left: 4px solid #3366cc;
+  padding: 12px 15px;
+  border-radius: 8px;
+  font-family: 'Courier New', monospace;
+  color: #003366;
+  margin-bottom: 15px;
+}
+
+/* ===== Application Cards ===== */
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 25px;
+}
+.app-card {
+  background: linear-gradient(135deg, #003366, #3366cc);
+  color: white;
+  border-radius: 12px;
+  padding: 25px 20px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.app-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+}
+.app-card h3 {
+  font-size: 1.3rem;
+  color: #ffcc33;
+  margin-bottom: 10px;
+}
+.app-card p {
+  font-size: 1rem;
+  opacity: 0.95;
+}
+
+/* ===== Highlight Box ===== */
+.highlight {
+  background: linear-gradient(120deg, #fff2cc, #fff7e6);
+  border-left: 4px solid #ffcc33;
+  padding: 12px 15px;
+  border-radius: 6px;
+  font-style: italic;
+  margin-top: 10px;
+}
+
+/* ===== Conclusion ===== */
+.conclusion {
+  text-align: center;
+  font-size: 1.1rem;
+  margin-top: 40px;
+  background: #f3f7ff;
+  padding: 25px;
+  border-left: 5px solid #003366;
+  border-radius: 10px;
+}
+
+/* ===== Sources ===== */
+.sources {
+  margin-top: 50px;
+  background: #f0f7ff;
+  border-left: 5px solid #3366cc;
+  padding: 25px 30px;
+  border-radius: 10px;
+}
+.sources h2 { color: #003366; border: none; padding-left: 0; margin-bottom: 20px; }
+.sources ul { list-style-type: decimal; padding-left: 25px; }
+.sources li { margin-bottom: 10px; line-height: 1.6; }
+.sources a { color: #3366cc; text-decoration: none; }
+.sources a:hover { text-decoration: underline; }
+
+/* ===== Footer ===== */
+footer {
+  text-align: center;
+  background: #003366;
+  color: white;
+  padding: 20px 0;
+  margin-top: 40px;
+  font-size: 0.9rem;
+  border-top: 4px solid #ff7f50;
+}
+
+/* ===== CTA Button ===== */
+.cta-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: linear-gradient(90deg, #ff7f50, #ffcc33);
+  color: #003366;
+  padding: 14px 22px;
+  border-radius: 50px;
+  font-weight: bold;
+  text-decoration: none;
+  box-shadow: 0 0 20px rgba(255,127,80,0.4);
+  transition: transform 0.3s;
+}
+.cta-btn:hover { transform: scale(1.1); }
+
+</style>
+</head>
+<body>
+
+<!-- ===== Floating Shapes ===== -->
+<div class="shape circle1"></div>
+<div class="shape circle2"></div>
+<div class="shape triangle"></div>
+
+<!-- ===== Navbar ===== -->
+<nav>
+  <a href="home.html">Home</a>
+  <a href="members.html">Members</a>
+</nav>
+
+<header>
+  <h1>Applications of Calculus in Geometry and Algebra</h1>
+  <p>Exploring how derivatives and integrals reveal geometric structures, shapes, and relationships in algebraic systems.</p>
+</header>
+
+<!-- ===== Main Content ===== -->
+<main>
+
+  <section id="geometry">
+    <h2>1. Geometry</h2>
+    <p>Calculus leads to analytic geometry, where curves and surfaces are represented by coordinate equations.</p>
+    <div class="card-container">
+      <div class="app-card">
+        <h3>Derivatives:</h3>
+        <p>used to find tangents, normals, curvature, inflection points, and extrema.</p>
+      </div>
+      <div class="app-card">
+        <h3>Integrals:</h3>
+        <p>used to compute areas, volumes, and arc lengths.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="algebra">
+    <h2>2. Algebra</h2>
+    <p>Calculus contributes to the development of functional linear algebra.</p>
+    <p>Fourier and Laplace transforms, based on integration, are widely used in theoretical and applied mathematics.</p>
+  </section>
+
+  <section>
+    <h2>Significance</h2>
+    <p>Calculus makes geometry and algebra continuous, extending from discrete to continuous spaces, serving as a basis for multivariable analysis and algebraic topology</p>
+
+</main>
+<footer>&copy; Casino Team | Advanced Mathematics QTL50A | Ms. Tran Thi Bao Tram</footer>
+</body>
+</html>

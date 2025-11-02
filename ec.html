@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Casino Team | Applications of Calculus in Economics</title>
+<link rel="icon" href="ulaw.png" type="image/png" style="round">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@600&family=Nunito:wght@400;600&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to bottom right, #e0f7fa, #e8f5e9);
+    color:#333;
+    scroll-behavior: smooth;
+    overflow-x:hidden;
+  }
+
+   nav {
+    background:#004d99;
+    display:flex;
+    justify-content:center;
+    padding:15px 0;
+    position:sticky;
+    top:0;
+    z-index:10;
+  }
+
+  nav a {
+    color:white;
+    text-decoration:none;
+    margin:0 25px;
+    font-weight:bold;
+    transition:0.3s;
+  }
+
+  nav a:hover, nav a.active {
+    color:#ffdd57;
+    border-bottom:2px solid #ffdd57;
+  }
+
+  header {
+    text-align:center;
+    padding:60px 20px 30px 20px;
+    background:linear-gradient(135deg, #004d99, #00aaff);
+    color:white;
+    border-bottom:5px solid #ffdd57;}
+
+  header h1 {
+    font-family: 'Merriweather', serif;
+    font-size:3rem;
+    margin-bottom:15px;
+    background: linear-gradient(90deg, #ffcc33, #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  header p { font-size:1.2rem; opacity:0.9; }
+
+
+  main { max-width:1000px; margin:40px auto; padding:0 20px; position:relative; z-index:1; }
+  section {
+    margin-bottom:60px;
+    padding:40px 30px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.7);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    backdrop-filter: blur(10px);
+    animation: fadeUp 1s ease forwards;
+  }
+  section:nth-child(even) { background:rgba(240,247,255,0.7); }
+
+  @keyframes fadeUp {
+    0% {opacity:0; transform: translateY(20px);}
+    100% {opacity:1; transform: translateY(0);}
+  }
+
+  h2 {
+    font-size:2rem;
+    margin-bottom:20px;
+    color:#003366;
+    background: linear-gradient(90deg, #003366, #3366cc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  p { line-height:1.7; font-size:1.05rem; margin-bottom:15px; }
+
+  .highlight {
+    background:linear-gradient(120deg, #ffcc33, #fff2cc);
+    padding:12px 18px;
+    border-left:5px solid #003366;
+    border-radius:10px;
+    font-style:italic;
+    margin-top:10px;
+  }
+  .card-container {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+    gap:25px;
+    margin-top:30px;
+  }
+  .app-card {
+    padding:25px;
+    border-radius:20px;
+    background:rgba(0,51,102,0.8);
+    color:white;
+    backdrop-filter: blur(10px);
+    box-shadow:0 6px 20px rgba(0,0,0,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position:relative;
+  }
+  .app-card:hover { transform:translateY(-10px); box-shadow:0 12px 30px rgba(0,0,0,0.3); }
+  .app-card h3 { font-size:1.5rem; margin-bottom:12px; color:#ffcc33; }
+  .app-card p { font-size:1rem; opacity:0.9; }
+
+  .conclusion {
+    text-align:center;
+    font-size:1.15rem;
+    margin-top:40px;
+    padding:30px;
+    border-radius:20px;
+    background:rgba(230,240,255,0.7);
+    box-shadow:0 6px 20px rgba(0,0,0,0.1);
+  }
+
+    .sources {
+    margin-top:50px;
+    background:#f2f8ff;
+    padding:25px 30px;
+    border-radius:10px;
+  }
+
+  .sources h2 {
+    border:none;
+    padding-left:0;
+    color:#004d99;
+    margin-bottom:20px;
+  }
+
+  .sources ul {
+    list-style-type:decimal;
+    padding-left:25px;
+  
+  .sources li {
+    margin-bottom:10px;
+    line-height:1.6;
+  }
+
+  .sources a {
+    color:#0066cc;
+    text-decoration:none;
+  }
+
+  .sources a:hover {
+    text-decoration:underline;
+  }
+
+  footer {
+    background:#003366;
+    color:white;
+    text-align:center;
+    padding:25px 0;
+    font-size:0.95rem;
+    margin-top:40px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="home.html">Home</a>
+  <a href="members.html">Members</a>
+</nav>
+
+<header>
+  <h1>Application of Calculus in Economics</h1>
+</header>
+
+<main>
+  <section>
+    <p>In economics, calculus is a crucial tool that enables economists and businesses to analyze, forecast, and optimize economic activities. Through concepts such as derivatives and differentials, it is possible to study the marginal changes in economic quantities such as cost, revenue, or market demand.</p>
+    <div class="sources">
+    <h4><strong>Sources</strong></h4><br>
+    <p>APPLICATION OF CALCULUS IN ECONOMICS, Dr. Manoj Kr. Mandal - <a href="https://anubooks.com/uploads/session_pdf/168008263710.%20Dr.%20Manoj%2084-91.pdf" target="_blank">Marginal Cost Analysis</a></p>
+  </div>
+
+  </section>
+
+  <section id="marginal">
+    <h2>1. Marginal Cost Analysis</h2>
+    <p>Specifically, marginal cost analysis allows businesses to determine the additional cost when producing an additional unit of product, thereby making decisions on optimal output.</p>
+    <p>Marginal cost (MC) function is expressed as the first derivative of the total cost (TC) function with respect to quantity (Q).</p>
+    <img src="ec1.png"><br><br>
+    <img src="ec2.png" width="650"><br><br>
+    <p>In other words, marginal cost indicates the change in total costs when output increases by one unit, helping businesses monitor whether expanding production causes costs to increase quickly or slowly.</p>
+    <p>In summary, marginal cost is not only a mathematical concept but also a practical tool that helps businesses control costs, evaluate production efficiency, and determine the optimal output level to maximize profits.</p>
+    <div class="sources">
+    <h4><strong>Sources</strong></h4><br>
+    <ul>
+      <li>Marginal Analysis - Math165: Business Calculus. - <a href="https://homepages.math.uic.edu/~rmlowman/math165/LectureNotes/L10-W4L2-165s10-marginalanalysis.pdf" target="_blank">Marginal Cost Analysis</a></li>
+      <li>The Structure of Costs in the Short Run – <a href="https://openoregon.pressbooks.pub/socialprovisioning/chapter/10-2-the-structure-of-costs-in-the-short-run/" target="_blank">Sources</a></li>
+    </ul>
+  </div>
+  </section>
+
+  <section id="surplus">
+    <h2>2. Elasticity of Demand & Revenue Derivative</h2>
+    <p>In addition, the elasticity of demand, calculated by the derivative of the demand function with respect to price, indicates the level of consumer response when the price changes. It serves as an essential tool in pricing strategy and market analysis.</p>
+    <img src="ec3.png"><br>
+    <p>A document from the University of British Columbia explains why the price of demand is important by using derivatives to analyze revenue when prices change.</p>
+    <div class="highlight">The derivative of a function tells us how the function changes with change:</div><br>
+    <img src="ec4.png"><br>
+    <ul style="list-style-type: disc;">
+      <li>If R′(p) > 0, then revenue is increasing at that price point.</li>
+      <li>Conversely, if R′(p) < 0, revenue is decreasing at that price point.</li>
+    </ul><br><br>
+    <h4><strong>Sources</strong></h4><br>
+    <p>Price Elasticity of Demand, MATH 104, Mark Mac Lean (with assistance from Patrick Chan) - <a href="https://personal.math.ubc.ca/~anstee/math184/elasticity.pdf" target="_blank">Marginal Cost Analysis</a></p>
+  </section>
+
+  <section id="growth">
+    <h2>3. Household Optimization</h2>
+    <p>In economics, calculus is widely applied in the Ramsey–Cass–Koopmans model, especially in household optimization. This is a foundation that helps economists analyze how households decide to consume, save, and accumulate capital over time to maximize lifetime welfare.</p>
+    <p>According to Rahul Giri (Growth Model with Endogenous Savings: Ramsey–Cass–Koopmans Model, Lehigh University), household behavior is modeled by a continuous optimization problem over time, in which utility is expressed as an integral:</p>
+    <img src="ec5.png"><br>
+    <p>By applying the tools of calculus, economists derive the Euler equation, which expresses the rate of change of consumption over time:</p>
+    <img src="ec6.png">
+    <p>This equation is a direct result of applying calculus to model the continuous change in consumption over time. Thanks to the derivative tool, economists can determine the dynamic relationship between consumption and real interest rates, thereby predicting the direction of adjustment of saving and investment behavior in the economy.</p>
+    <p>This formula also allows assessing the impact of changes in monetary policy or productivity growth on the optimal consumption trajectory, making the Ramsey model the foundation for the analysis of macroeconomic growth and stability.</p>
+<div class="sources">
+    <h4><strong>Sources</strong></h4><br>
+    <p>Growth Model with Endogenous Savings: Ramsey-Cass-Koopmans Model, Rahul Giri - <a href="https://gente.itam.mx/rahul.giri/uploads/1/1/3/6/113608/ramsey-cass-koopmans_model.pdf" target="_blank">Marginal Cost Analysis</a></p></div>
+  </section>
+  <div class="conclusion">
+    <strong>Conclusion:</strong><br>
+   Although in economics there are countless ways to apply calculus to perform calculations and analysis to support businesses, just through small branches such as marginal cost analysis and demand elasticity, household optimization, we can clearly see the great role and extensive applicability of calculus in understanding and optimizing economic activities.<br>
+   Thus, calculus is not only the foundation of econometrics but also a bridge between theory and practice, helping to model, analyze, and optimize economic decisions scientifically and accurately.
+
+  </div>
+</main>
+
+<footer> &copy; Casino Team | Advanced Mathematics QTL50A | Ms. Tran Thi Bao Tram</footer>
+</body>
+</html>

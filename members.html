@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casino Team | Members</title>
+<link rel="icon" href="ulaw.png" type="image/png" style="round">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@600&family=Nunito:wght@400;600&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+  display:flex; flex-direction:column; min-height:100vh;
+  font-family: "Poppins", sans-serif;
+  color: #333;
+  transition: all 0.3s ease;
+  background: linear-gradient(to bottom right, #e0f7fa, #e8f5e9);
+  margin: 0;
+  padding: 0;
+}
+header {
+  text-align: center;
+  color: white;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #004aad, #007bff);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+  border-bottom:5px solid #ffdd57;
+}
+
+header h1 {
+  font-family: 'Merriweather', serif;
+  font-size: 70px;
+}
+h3 {font-family: 'Merriweather', serif;}
+h4 {font-family: 'Merriweather', serif;}
+ nav {
+      background: #004d99;
+      color: white;
+      display: flex;
+      justify-content: center;
+      padding: 15px 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      font-weight: bold;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 25px;
+      transition: 0.3s;
+    }
+
+    nav a:hover, nav a.active {
+      color: #ffdd57;
+      border-bottom: 2px solid #ffdd57;
+    }
+
+
+  main { flex:1; max-width:1200px; margin:40px auto; padding:30px; background:#fff; border-radius:12px; box-shadow:0 6px 25px rgba(0,0,0,0.1); }
+  h2 { color:#004d99; text-align:center; margin-bottom:40px; font-size:2rem; position:relative; display:inline-block; }
+  h2::after { content:""; width:60px; height:4px; background:linear-gradient(90deg,#004d99,#00c6ff); display:block; margin:10px auto 0; border-radius:2px; }
+
+  .team-container {
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+  }
+
+  .team-card {
+    background: linear-gradient(135deg, #004d99, #00c6ff);
+    color:white;
+    padding:25px 20px;
+    border-radius:10px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.15);
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align:center;
+  }
+
+  .team-card:hover {
+    transform:translateY(-5px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+  }
+
+  .team-card h3 {
+    font-size:1.4rem;
+    margin-bottom:8px;
+  }
+
+  .team-card p {
+    font-size:1rem;
+    margin:0;
+  }
+
+  footer { background:#004d99; color:white; text-align:center; padding:20px 0; font-size:0.9rem; margin-top:auto; }
+
+  @media(max-width:1024px){ .team-container{ grid-template-columns:repeat(2,1fr); } }
+  @media(max-width:768px){ .team-container{ grid-template-columns:1fr; } nav{ flex-direction:column; gap:10px; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="home.html">Home</a>
+  <a href="members.html" class="active">Members</a>
+</nav>
+ <header>
+   <h1>Casino Team</h1>
+  </header>
+<main>
+  <h2>Experts Behind Advanced Mathematics</h2>
+
+  <div class="team-container">
+
+    <div class="team-card">
+      <h3>Phạm Trần Quỳnh Anh</h3>
+      <h4>2553401020042</h4><br>
+      <p>Content synthesis in Application of Calculus in Economics and Engineering</p>
+    </div>
+
+    <div class="team-card">
+      <h3>Nguyễn Ngọc Anh Đào</h3>
+      <h4>2553401020064</h4><br>
+      <p>Content synthesis in Application of Taylor Formula and Series, Probability and Mathematical Statistics, Geometry and Algebra and Differential Equations and Functional Analysis</p>
+    </div>
+
+    <div class="team-card">
+      <h3>Trần Đức Hiển</h3>
+      <h4>2553401020127</h4><br>
+      <p>Content synthesis in Applications of the Solution Section (Advanced Mathematics)</p>
+    </div>
+
+    <div class="team-card">
+      <h3>Lê Tống Quốc Huy</h3>
+      <h4>2553401020147</h4><br>
+      <p>Design and present Advanced Mathematics Website</p>
+    </div>
+
+  </div>
+</main>
+
+<footer> &copy; Casino Team | Advanced Mathematics QTL50A | Ms. Tran Thi Bao Tram</footer>
+
+</body>
+</html>
